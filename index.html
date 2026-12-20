@@ -1,117 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>J.A.R.V.I.S | Stark Industries</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- background:radial-gradient(ellipse at center,#102e49 0%,#061522 48%,#020811 100%);
- color:#8beaff;font-family:Arial,sans-serif;overflow-x:hidden
+:root{
+ --ice:#e8f8ff;--cyan:#5fd8ff;--blue:#3b8cff;--mint:#7dffd0;--dim:#7fa9bd;
+ --glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);
 }
-.app{max-width:1000px;margin:auto;padding:22px 16px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d8bad;padding:12px 4px 18px;letter-spacing:3px}
-.logo{font-size:24px;font-weight:bold;text-shadow:0 0 15px #22cfff}
-.online{color:#65ffbd;font-size:12px;letter-spacing:2px}
-.main{display:flex;flex-direction:column;align-items:center;padding:25px 0 15px}
-.reactor{width:270px;height:270px;position:relative;display:flex;justify-content:center;align-items:center;margin:8px auto 20px}
-.ring{position:absolute;border-radius:50%;border:2px solid #26caff;box-shadow:0 0 14px #00bfff,inset 0 0 12px #00bfff}
-.ring.one{width:100%;height:100%;border-style:dashed;animation:spin 18s linear infinite}
-.ring.two{width:83%;height:83%;border-width:4px;border-top-color:transparent;border-bottom-color:transparent;animation:spin 8s linear infinite reverse}
-.ring.three{width:65%;height:65%;border-style:dotted;animation:spin 12s linear infinite}
-.core{width:43%;height:43%;border-radius:50%;background:radial-gradient(circle,#d9ffff 0%,#48dfff 12%,#0879bd 40%,#031b35 75%);box-shadow:0 0 20px #20cfff,0 0 60px #008cff;animation:pulse 2s ease-in-out infinite}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+ margin:0;color:var(--ice);overflow:hidden;
+ font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:300;
+ background:
+  radial-gradient(900px 520px at 50% -8%,rgba(59,140,255,.30),transparent 60%),
+  radial-gradient(600px 400px at 85% 100%,rgba(95,216,255,.10),transparent 60%),
+  linear-gradient(180deg,#030a14 0%,#06131f 55%,#020710 100%);
+ background-attachment:fixed;
+}
+.app{
+ height:100vh;height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;
+ padding:max(14px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom));
+}
+
+/* top bar */
+header{display:flex;justify-content:space-between;align-items:center;flex:none}
+.logo{font-size:12px;letter-spacing:5px;font-weight:500;color:var(--ice);opacity:.9}
+.right{display:flex;align-items:center;gap:14px}
+.online{font-size:11px;letter-spacing:2px;color:var(--mint)}
+.icon{width:36px;height:36px;border-radius:50%;border:0;background:var(--glass);color:var(--ice);font-size:16px;
+ display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.icon:active{background:var(--glass2)}
+
+/* hero */
+.hero{flex:none;text-align:center;padding:6px 0 4px}
+.reactor{width:150px;height:150px;position:relative;margin:4px auto 10px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%}
+.ring.one{inset:0;border:1px solid rgba(95,216,255,.35);box-shadow:0 0 30px rgba(95,216,255,.18),inset 0 0 30px rgba(95,216,255,.10);animation:spin 22s linear infinite}
+.ring.one::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.ring.two{inset:16%;border:2px solid transparent;border-top-color:rgba(95,216,255,.8);border-bottom-color:rgba(95,216,255,.25);animation:spin 7s linear infinite reverse}
+.ring.three{inset:30%;border:1px solid rgba(255,255,255,.18);animation:spin 14s linear infinite}
+.core{width:30%;height:30%;border-radius:50%;
+ background:radial-gradient(circle,#fff 0%,#aef0ff 25%,#3bb8ff 60%,rgba(3,27,53,.2) 100%);
+ box-shadow:0 0 24px #5fd8ff,0 0 70px rgba(59,140,255,.7);animation:pulse 2.6s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 35px #20cfff,0 0 85px #008cff}}
-.heading{text-align:center;letter-spacing:7px;font-size:25px;text-shadow:0 0 14px #00cfff}
-.subtitle{color:#63b9d5;text-align:center;font-size:11px;letter-spacing:3px;margin-top:9px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.metric{border:1px solid #155a7b;background:#071d2cbb;padding:14px 5px;text-align:center}
-.metric small{display:block;color:#5da9c5;font-size:10px;letter-spacing:2px}
-.metric strong{display:block;margin-top:9px;color:#8beaff;font-size:14px}
-.panel{border:1px solid #176184;background:#061827ef;padding:15px;margin-top:15px;box-shadow:0 0 16px #007eaa22}
-.panel-title{font-size:12px;letter-spacing:3px;color:#5bcdf0;margin-bottom:13px}
-#chat{height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-.msg{padding:11px 13px;border-left:2px solid #26caff;background:#0d2b40;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{border-left-color:#65ffbd;color:#c3ffe9}
-input,select{width:100%;padding:15px;color:#dffaff;background:#020d18;border:1px solid #176184;outline:none;font-size:15px}
-input:focus,select:focus{border-color:#39dfff;box-shadow:0 0 12px #00bfff44}
-.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-button{flex:1;min-width:110px;padding:13px 9px;color:#a7f2ff;background:#0b3048;border:1px solid #1596bd;font-weight:bold;letter-spacing:1px;cursor:pointer}
-button:active{background:#12658b}
-button:disabled{opacity:.5}
-#send,#start{width:100%;margin-top:10px;background:#075477}
-#start{background:#087b9d;font-size:15px}
-.voice-status{color:#68b6d0;font-size:11px;text-align:center;letter-spacing:1px;margin:14px 0 2px;line-height:1.6}
-footer{text-align:center;color:#397d98;font-size:10px;letter-spacing:3px;padding:24px 0}
+@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 34px #5fd8ff,0 0 100px rgba(59,140,255,.9)}}
+body[data-state=listening] .core{animation-duration:1s;background:radial-gradient(circle,#fff 0%,#b8ffe6 25%,#3be0a8 60%,rgba(3,53,40,.2) 100%);box-shadow:0 0 28px #7dffd0,0 0 90px rgba(60,224,170,.6)}
+body[data-state=listening] .ring.two{border-top-color:rgba(125,255,208,.85)}
+body[data-state=processing] .ring.two{animation-duration:1.4s}
+body[data-state=processing] .ring.three{animation-duration:3s}
+body[data-state=speaking] .core{animation-duration:.7s}
+
+.heading{font-size:26px;font-weight:200;letter-spacing:12px;padding-left:12px;
+ background:linear-gradient(180deg,#fff,#8fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:10px;letter-spacing:2.5px;color:var(--dim)}
+.chips b{color:var(--cyan);font-weight:500;margin-left:4px}
+.vstatus{margin:8px auto 0;max-width:420px;font-size:11px;color:var(--dim);letter-spacing:.5px;line-height:1.5;min-height:17px}
+.start{display:inline-block;margin-top:10px;padding:13px 26px;border:0;border-radius:999px;color:#021019;font-size:12px;font-weight:600;letter-spacing:2.5px;cursor:pointer;
+ background:linear-gradient(135deg,#9be9ff,#3b9bff);box-shadow:0 8px 30px rgba(59,155,255,.45)}
+.start:active{transform:scale(.97)}
+.hidden{display:none!important}
+
+/* conversation */
+#chat{
+ flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:18px 2px 10px;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28px);mask-image:linear-gradient(180deg,transparent 0,#000 28px);
+ scrollbar-width:none;
+}
+#chat::-webkit-scrollbar{display:none}
+.msg{max-width:88%;align-self:flex-start;padding:12px 16px;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;
+ background:var(--glass);border-radius:22px 22px 22px 6px;color:var(--ice);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:rise .35s ease both}
+.msg.user{align-self:flex-end;border-radius:22px 22px 6px 22px;color:#fff;
+ background:linear-gradient(135deg,rgba(95,216,255,.28),rgba(59,140,255,.30))}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;margin:-2px 0 2px}
+.actions a,.actions button{padding:10px 16px;border:0;border-radius:999px;color:var(--ice);font-size:11px;font-weight:500;letter-spacing:1.5px;text-decoration:none;cursor:pointer;
+ background:var(--glass2);box-shadow:inset 0 0 0 1px rgba(95,216,255,.35)}
+.actions a:active,.actions button:active{background:rgba(95,216,255,.25)}
+
+/* command bar */
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;
+ background:var(--glass2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
+#message{flex:1;min-width:0;padding:10px 6px;border:0;outline:0;background:transparent;color:var(--ice);font-size:16px;font-weight:300;font-family:inherit}
+#message::placeholder{color:#6f98ad}
+.orb,.go{flex:none;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#021019}
+.orb{width:46px;height:46px;font-size:19px;background:linear-gradient(135deg,#9be9ff,#3b9bff);box-shadow:0 0 22px rgba(95,216,255,.55)}
+.go{width:42px;height:42px;font-size:17px;background:rgba(255,255,255,.14);color:var(--ice)}
+.go:active,.orb:active{transform:scale(.93)}
+
+/* settings and agenda sheet */
+.shade{position:fixed;inset:0;background:rgba(0,4,10,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:720px;max-height:82vh;max-height:82dvh;overflow-y:auto;z-index:6;
+ padding:10px 20px max(24px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;
+ background:rgba(8,20,33,.88);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+ box-shadow:0 -20px 60px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+body.sheet-open .sheet{transform:none}
+body.sheet-open .shade{opacity:1;pointer-events:auto}
+.grab{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:4px auto 12px}
+.sheet h3{margin:16px 0 8px;font-size:11px;font-weight:500;letter-spacing:3px;color:var(--cyan)}
+select{width:100%;padding:13px 14px;border:0;border-radius:14px;outline:0;color:var(--ice);background:var(--glass2);font-size:15px;font-family:inherit}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pills button{flex:1;min-width:120px;padding:12px;border:0;border-radius:999px;background:var(--glass2);color:var(--ice);font-size:11px;font-weight:500;letter-spacing:1.5px;cursor:pointer}
+.pills button:active{background:rgba(95,216,255,.25)}
+.agenda h4{margin:16px 0 8px;font-size:11px;font-weight:500;letter-spacing:3px;color:var(--cyan)}
+.agenda .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;margin-bottom:7px;border-radius:16px;background:var(--glass);font-size:14px;overflow-wrap:anywhere}
+.agenda .row button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--ice);cursor:pointer}
+.agenda .empty{color:#5f8599;font-size:13px;padding:2px 2px 6px}
+
 @media(max-width:500px){
- .reactor{width:225px;height:225px}
- .logo{font-size:19px}.heading{font-size:21px}
- .metrics{gap:5px}.metric{padding:12px 3px}
+ .reactor{width:128px;height:128px}
+ .heading{font-size:22px;letter-spacing:9px}
+}
+@media(max-height:700px){
+ .reactor{width:100px;height:100px;margin-bottom:4px}
+ .heading{font-size:19px}
 }
 </style>
 </head>
 
-<body>
+<body data-state="idle">
 <div class="app">
-<header>
- <div class="logo">STARK INDUSTRIES</div>
- <div class="online" id="status">● ONLINE</div>
-</header>
 
-<div class="main">
- <div class="reactor">
-  <div class="ring one"></div>
-  <div class="ring two"></div>
-  <div class="ring three"></div>
-  <div class="core"></div>
- </div>
- <div class="heading">J.A.R.V.I.S</div>
- <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
-</div>
+ <header>
+  <div class="logo">STARK INDUSTRIES</div>
+  <div class="right">
+   <div class="online" id="status">● ONLINE</div>
+   <button class="icon" id="gear" aria-label="Menu">☰</button>
+  </div>
+ </header>
 
-<div class="metrics">
- <div class="metric"><small>SYSTEM</small><strong id="system">ACTIVE</strong></div>
- <div class="metric"><small>VOICE</small><strong id="voice">READY</strong></div>
- <div class="metric"><small>AI CORE</small><strong>GEMINI</strong></div>
-</div>
+ <section class="hero">
+  <div class="reactor">
+   <div class="ring one"></div>
+   <div class="ring two"></div>
+   <div class="ring three"></div>
+   <div class="core"></div>
+  </div>
+  <div class="heading">J.A.R.V.I.S</div>
+  <div class="chips">
+   <span>SYSTEM<b id="system">ACTIVE</b></span>
+   <span>VOICE<b id="voice">READY</b></span>
+   <span>AI<b>GEMINI</b></span>
+  </div>
+  <div class="vstatus" id="voiceStatus">Tap activate and allow microphone access.</div>
+  <button class="start" id="start">ACTIVATE JARVIS</button>
+ </section>
 
-<div class="panel">
- <div class="panel-title">◈ COMMUNICATION INTERFACE</div>
  <div id="chat">
   <div class="msg">Good evening, sir. JARVIS systems are online. How may I assist you?</div>
  </div>
+
+ <div class="bar">
+  <button class="orb" id="mic" aria-label="Speak">🎙</button>
+  <input id="message" placeholder="Ask JARVIS anything..." autocomplete="off">
+  <button class="go" id="send" aria-label="Send">➤</button>
+ </div>
 </div>
 
-<div class="panel">
- <div class="panel-title">◈ VOICE ASSISTANT</div>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet">
+ <div class="grab"></div>
 
+ <h3>VOICE</h3>
  <select id="voiceChoice">
   <option value="auto">Automatic British male voice (if available)</option>
  </select>
-
- <button id="start">START JARVIS — ACTIVATE VOICE</button>
-
- <div class="controls">
-  <button id="mic">🎙 SPEAK NOW</button>
-  <button id="stopVoice">STOP SPEAKING</button>
+ <div class="pills">
   <button id="voiceToggle">VOICE: ON</button>
+  <button id="stopVoice">STOP SPEAKING</button>
  </div>
 
- <div class="voice-status" id="voiceStatus">
-  Tap START JARVIS and allow microphone access.
+ <div class="agenda">
+  <div id="agenda"></div>
  </div>
-</div>
-
-<div class="panel">
- <div class="panel-title">◈ COMMAND INPUT</div>
- <input id="message" placeholder="Enter your command, sir..." autocomplete="off">
- <button id="send">EXECUTE COMMAND</button>
-</div>
-
-<footer>STARK TECHNOLOGIES • PERSONAL AI SYSTEM</footer>
 </div>
 
 <script>
@@ -247,23 +315,200 @@ function speak(text){
  window.speechSynthesis.speak(utterance);
 }
 
+/* ===== JARVIS TOOLS: time, reminders, schedule, notes, messages ===== */
+const store={
+ load(k){try{return JSON.parse(localStorage.getItem("jarvis_"+k)||"[]");}catch(e){return [];}},
+ save(k,v){try{localStorage.setItem("jarvis_"+k,JSON.stringify(v));}catch(e){}}
+};
+let reminders=store.load("reminders");
+let schedule=store.load("schedule");
+let notes=store.load("notes");
+let history=store.load("history").slice(-12);
+
+const pad=n=>String(n).padStart(2,"0");
+function localIso(d){
+ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+
+  pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+}
+function parseLocal(str){
+ const d=new Date(String(str||"").replace(" ","T"));
+ return isNaN(d.getTime())?null:d;
+}
+function pretty(d){
+ return d.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+/* Instant answers for date and time, no AI needed */
+function localAnswer(text){
+ const t=text.toLowerCase().replace(/[?!.,]/g,"").trim();
+ const now=new Date();
+ if(/\b(what('?s| is)? the time|what time is it|tell me the time|current time|time now)\b/.test(t)){
+  return "It is "+now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+", sir.";
+ }
+ if(/\b(what('?s| is)? (the )?(date|day)|today'?s date|what day is it|tell me the date|current date)\b/.test(t)){
+  return "Today is "+now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+", sir.";
+ }
+ return null;
+}
+
+function renderAgenda(){
+ const box=document.getElementById("agenda");
+ const now=Date.now();
+ const rem=reminders.slice().sort((a,b)=>a.time-b.time);
+ const sch=schedule.slice().sort((a,b)=>a.start-b.start);
+ const section=(title,rows)=>"<h4>"+title+"</h4>"+(rows||'<div class="empty">None yet.</div>');
+ const row=(label,type,id)=>'<div class="row"><span>'+label+'</span><button data-type="'+type+'" data-id="'+id+'">✕</button></div>';
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ box.innerHTML=
+  section("REMINDERS",rem.map(r=>row((r.time<now?"✔ ":"⏰ ")+esc(pretty(new Date(r.time)))+" — "+esc(r.title),"reminders",r.id)).join(""))+
+  section("SCHEDULE / TIMETABLE",sch.map(e=>row("📅 "+esc(pretty(new Date(e.start)))+" — "+esc(e.title),"schedule",e.id)).join(""))+
+  section("NOTES",notes.map(n=>row("📝 "+esc(n.title),"notes",n.id)).join(""));
+}
+document.getElementById("agenda").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-id]");
+ if(!b)return;
+ const id=b.dataset.id,type=b.dataset.type;
+ if(type==="reminders"){reminders=reminders.filter(x=>x.id!==id);store.save("reminders",reminders);}
+ if(type==="schedule"){schedule=schedule.filter(x=>x.id!==id);store.save("schedule",schedule);}
+ if(type==="notes"){notes=notes.filter(x=>x.id!==id);store.save("notes",notes);}
+ renderAgenda();
+});
+
+/* Reminder alarm: checked every 15 seconds while the page is open */
+function checkReminders(){
+ const now=Date.now();
+ let changed=false;
+ reminders.forEach(r=>{
+  if(!r.fired&&r.time<=now){
+   r.fired=true;changed=true;
+   const msg="Reminder, sir: "+r.title;
+   addMessage(msg,"jarvis");
+   try{if("Notification" in window&&Notification.permission==="granted")new Notification("JARVIS",{body:r.title});}catch(e){}
+   if(!processing)speak(msg);
+  }
+ });
+ if(changed){store.save("reminders",reminders);renderAgenda();}
+}
+setInterval(checkReminders,15000);
+
+/* Calendar file (.ics): tapping it on iPhone/iPad opens the Calendar app's "Add" screen */
+function icsDate(d){
+ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00";
+}
+function icsEscape(t){return String(t||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");}
+function makeIcs(title,start,end,location,alarm){
+ const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//JARVIS//EN","BEGIN:VEVENT",
+  "UID:"+uid()+"@jarvis","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+  "DTSTART:"+icsDate(start),"DTEND:"+icsDate(end),"SUMMARY:"+icsEscape(title)];
+ if(location)lines.push("LOCATION:"+icsEscape(location));
+ if(alarm)lines.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(title),"TRIGGER:PT0S","END:VALARM");
+ lines.push("END:VEVENT","END:VCALENDAR");
+ return lines.join("\r\n");
+}
+function downloadIcs(name,content){
+ const blob=new Blob([content],{type:"text/calendar"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name.replace(/[^a-z0-9]+/gi,"_").slice(0,40)+".ics";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+/* Buttons that appear under JARVIS's message; nothing is sent until you tap */
+function addButtons(items){
+ if(!items.length)return;
+ const wrap=document.createElement("div");
+ wrap.className="actions";
+ items.forEach(it=>{
+  let el;
+  if(it.href){el=document.createElement("a");el.href=it.href;el.target="_blank";el.rel="noopener";}
+  else{el=document.createElement("button");el.type="button";el.addEventListener("click",it.onclick);}
+  el.textContent=it.label;
+  wrap.appendChild(el);
+ });
+ chat.appendChild(wrap);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function runActions(actions){
+ const buttons=[];
+ (actions||[]).forEach(a=>{
+  try{
+   if(a.type==="reminder"){
+    const d=parseLocal(a.datetime);
+    if(!d)return;
+    reminders.push({id:uid(),title:a.title||"Reminder",time:d.getTime(),fired:false});
+    store.save("reminders",reminders);
+    const end=new Date(d.getTime()+15*60000);
+    const title=a.title||"Reminder";
+    buttons.push({label:"ADD ALARM TO CALENDAR",onclick:()=>downloadIcs(title,makeIcs(title,d,end,"",true))});
+   }else if(a.type==="event"){
+    const d=parseLocal(a.datetime);
+    if(!d)return;
+    let end=parseLocal(a.end);
+    if(!end||end<=d)end=new Date(d.getTime()+60*60000);
+    const title=a.title||"Event";
+    schedule.push({id:uid(),title:title,start:d.getTime(),end:end.getTime()});
+    store.save("schedule",schedule);
+    buttons.push({label:"ADD TO CALENDAR: "+title.slice(0,24),onclick:()=>downloadIcs(title,makeIcs(title,d,end,a.location,true))});
+   }else if(a.type==="note"){
+    notes.push({id:uid(),title:a.title||""});
+    store.save("notes",notes);
+   }else if(a.type==="whatsapp"){
+    const phone=String(a.phone||"").replace(/\D/g,"");
+    const url=(phone?"https://wa.me/"+phone:"https://wa.me/")+"?text="+encodeURIComponent(a.text||"");
+    buttons.push({label:"SEND VIA WHATSAPP",href:url});
+   }else if(a.type==="email"){
+    const url="mailto:"+encodeURIComponent(a.to||"")+"?subject="+encodeURIComponent(a.subject||"")+"&body="+encodeURIComponent(a.body||"");
+    buttons.push({label:"OPEN IN MAIL",href:url});
+   }else if(a.type==="open_url"&&/^https?:\/\//i.test(a.url||"")){
+    buttons.push({label:"OPEN WEBSITE",href:a.url});
+   }
+  }catch(err){console.log("action error",err);}
+ });
+ renderAgenda();
+ addButtons(buttons);
+ try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();}catch(e){}
+}
+
+function remember(role,text){
+ history.push({role:role,text:text});
+ history=history.slice(-12);
+ store.save("history",history);
+}
+
 async function sendMessage(){
  const message=input.value.trim();
  if(!message||processing)return;
 
  input.value="";
+ addMessage(message,"user");
+
+ const quick=localAnswer(message);
+ if(quick){
+  addMessage(quick,"jarvis");
+  remember("user",message);remember("model",quick);
+  speak(quick);
+  return;
+ }
+
  processing=true;
  stopRecognition();
-
- addMessage(message,"user");
  statusText.textContent="● PROCESSING";
  systemDisplay.textContent="PROCESSING";
 
  try{
+  const now=new Date();
   const response=await fetch("/api/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message})
+   body:JSON.stringify({
+    message,
+    history,
+    now:now.toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+" ("+localIso(now)+")",
+    tz:Intl.DateTimeFormat().resolvedOptions().timeZone||""
+   })
   });
 
   const data=await response.json();
@@ -274,6 +519,8 @@ async function sendMessage(){
 
   const answer=data.reply||data.response||"No response received.";
   addMessage(answer,"jarvis");
+  remember("user",message);remember("model",answer);
+  runActions(data.actions);
 
   statusText.textContent="● ONLINE";
   systemDisplay.textContent="ACTIVE";
@@ -289,6 +536,9 @@ async function sendMessage(){
   scheduleListening();
  }
 }
+
+renderAgenda();
+checkReminders();
 
 function startRecognition(){
  if(!Recognition){
@@ -410,6 +660,27 @@ document.addEventListener("visibilitychange",()=>{
   scheduleListening();
  }
 });
+</script>
+<script>
+/* design helpers: sheet menu, reactor state, hide activate button once listening */
+(function(){
+ const body=document.body;
+ const open=()=>body.classList.add("sheet-open");
+ const close=()=>body.classList.remove("sheet-open");
+ document.getElementById("gear").addEventListener("click",()=>body.classList.contains("sheet-open")?close():open());
+ document.getElementById("shade").addEventListener("click",close);
+
+ const voice=document.getElementById("voice"),system=document.getElementById("system");
+ function sync(){
+  const v=(voice.textContent||"").toUpperCase(),s=(system.textContent||"").toUpperCase();
+  body.dataset.state=s==="PROCESSING"?"processing":v==="SPEAKING"?"speaking":v==="LISTENING"?"listening":"idle";
+ }
+ new MutationObserver(sync).observe(voice,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(sync).observe(system,{childList:true,characterData:true,subtree:true});
+
+ const start=document.getElementById("start");
+ start.addEventListener("click",()=>setTimeout(()=>{try{if(listening)start.classList.add("hidden");}catch(e){}},80));
+})();
 </script>
 </body>
 </html>
