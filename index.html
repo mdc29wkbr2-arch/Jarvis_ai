@@ -4,299 +4,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>J.A.R.V.I.S | Ansar Systems</title>
-
+<title>J.A.R.V.I.S | Stark Industries</title>
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- background:
- radial-gradient(ellipse at center,#102e49 0%,#061522 48%,#020811 100%);
- color:#8beaff;
- font-family:Arial,sans-serif;
- overflow-x:hidden;
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at center,#102e49 0%,#061522 48%,#020811 100%);
+ color:#8beaff;font-family:Arial,sans-serif;overflow-x:hidden
 }
-
-.app{
- max-width:1000px;
- margin:auto;
- padding:22px 16px;
-}
-
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #1d8bad;
- padding:12px 4px 18px;
- letter-spacing:3px;
-}
-
-.logo{
- font-size:24px;
- font-weight:bold;
- text-shadow:0 0 15px #22cfff;
-}
-
-.online{
- color:#65ffbd;
- font-size:12px;
- letter-spacing:2px;
-}
-
-.main{
- display:flex;
- flex-direction:column;
- align-items:center;
- padding:25px 0 15px;
-}
-
-.reactor{
- width:270px;
- height:270px;
- position:relative;
- display:flex;
- justify-content:center;
- align-items:center;
- margin:8px auto 20px;
-}
-
-.ring{
- position:absolute;
- border-radius:50%;
- border:2px solid #26caff;
- box-shadow:0 0 14px #00bfff,inset 0 0 12px #00bfff;
-}
-
-.ring.one{
- width:100%;
- height:100%;
- border-style:dashed;
- animation:spin 18s linear infinite;
-}
-
-.ring.two{
- width:83%;
- height:83%;
- border-width:4px;
- border-top-color:transparent;
- border-bottom-color:transparent;
- animation:spin 8s linear infinite reverse;
-}
-
-.ring.three{
- width:65%;
- height:65%;
- border-style:dotted;
- animation:spin 12s linear infinite;
-}
-
-.core{
- width:43%;
- height:43%;
- border-radius:50%;
- background:radial-gradient(circle,#d9ffff 0%,#48dfff 12%,#0879bd 40%,#031b35 75%);
- box-shadow:0 0 20px #20cfff,0 0 60px #008cff;
- animation:pulse 2s ease-in-out infinite;
-}
-
-@keyframes spin{
- to{transform:rotate(360deg)}
-}
-
-@keyframes pulse{
- 50%{transform:scale(1.09);box-shadow:0 0 35px #20cfff,0 0 85px #008cff}
-}
-
-.heading{
- text-align:center;
- letter-spacing:7px;
- font-size:25px;
- text-shadow:0 0 14px #00cfff;
-}
-
-.subtitle{
- color:#63b9d5;
- text-align:center;
- font-size:11px;
- letter-spacing:3px;
- margin-top:9px;
-}
-
-.metrics{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin:20px 0;
-}
-
-.metric{
- border:1px solid #155a7b;
- background:#071d2cbb;
- padding:14px 5px;
- text-align:center;
-}
-
-.metric small{
- display:block;
- color:#5da9c5;
- font-size:10px;
- letter-spacing:2px;
-}
-
-.metric strong{
- display:block;
- margin-top:9px;
- color:#8beaff;
- font-size:14px;
-}
-
-.panel{
- border:1px solid #176184;
- background:#061827eF;
- padding:15px;
- margin-top:15px;
- box-shadow:0 0 16px #007eaa22;
-}
-
-.panel-title{
- font-size:12px;
- letter-spacing:3px;
- color:#5bcdf0;
- margin-bottom:13px;
-}
-
-#chat{
- height:210px;
- overflow-y:auto;
- display:flex;
- flex-direction:column;
- gap:12px;
-}
-
-.msg{
- padding:11px 13px;
- border-left:2px solid #26caff;
- background:#0d2b40;
- font-size:14px;
- line-height:1.5;
- white-space:pre-wrap;
-}
-
-.user{
- border-left-color:#65ffbd;
- color:#c3ffe9;
-}
-
-input{
- width:100%;
- padding:15px;
- color:#dffaff;
- background:#020d18;
- border:1px solid #176184;
- outline:none;
- font-size:15px;
-}
-
-input:focus{
- border-color:#39dfff;
- box-shadow:0 0 12px #00bfff44;
-}
-
-.controls{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-top:12px;
-}
-
-button{
- flex:1;
- min-width:100px;
- padding:13px 9px;
- color:#a7f2ff;
- background:#0b3048;
- border:1px solid #1596bd;
- font-weight:bold;
- letter-spacing:1px;
- cursor:pointer;
-}
-
-button:active{
- background:#12658b;
-}
-
+.app{max-width:1000px;margin:auto;padding:22px 16px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d8bad;padding:12px 4px 18px;letter-spacing:3px}
+.logo{font-size:24px;font-weight:bold;text-shadow:0 0 15px #22cfff}
+.online{color:#65ffbd;font-size:12px;letter-spacing:2px}
+.main{display:flex;flex-direction:column;align-items:center;padding:25px 0 15px}
+.reactor{width:270px;height:270px;position:relative;display:flex;justify-content:center;align-items:center;margin:8px auto 20px}
+.ring{position:absolute;border-radius:50%;border:2px solid #26caff;box-shadow:0 0 14px #00bfff,inset 0 0 12px #00bfff}
+.ring.one{width:100%;height:100%;border-style:dashed;animation:spin 18s linear infinite}
+.ring.two{width:83%;height:83%;border-width:4px;border-top-color:transparent;border-bottom-color:transparent;animation:spin 8s linear infinite reverse}
+.ring.three{width:65%;height:65%;border-style:dotted;animation:spin 12s linear infinite}
+.core{width:43%;height:43%;border-radius:50%;background:radial-gradient(circle,#d9ffff 0%,#48dfff 12%,#0879bd 40%,#031b35 75%);box-shadow:0 0 20px #20cfff,0 0 60px #008cff;animation:pulse 2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 35px #20cfff,0 0 85px #008cff}}
+.heading{text-align:center;letter-spacing:7px;font-size:25px;text-shadow:0 0 14px #00cfff}
+.subtitle{color:#63b9d5;text-align:center;font-size:11px;letter-spacing:3px;margin-top:9px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.metric{border:1px solid #155a7b;background:#071d2cbb;padding:14px 5px;text-align:center}
+.metric small{display:block;color:#5da9c5;font-size:10px;letter-spacing:2px}
+.metric strong{display:block;margin-top:9px;color:#8beaff;font-size:14px}
+.panel{border:1px solid #176184;background:#061827ef;padding:15px;margin-top:15px;box-shadow:0 0 16px #007eaa22}
+.panel-title{font-size:12px;letter-spacing:3px;color:#5bcdf0;margin-bottom:13px}
+#chat{height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{padding:11px 13px;border-left:2px solid #26caff;background:#0d2b40;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{border-left-color:#65ffbd;color:#c3ffe9}
+input,select{width:100%;padding:15px;color:#dffaff;background:#020d18;border:1px solid #176184;outline:none;font-size:15px}
+input:focus,select:focus{border-color:#39dfff;box-shadow:0 0 12px #00bfff44}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+button{flex:1;min-width:110px;padding:13px 9px;color:#a7f2ff;background:#0b3048;border:1px solid #1596bd;font-weight:bold;letter-spacing:1px;cursor:pointer}
+button:active{background:#12658b}
 button:disabled{opacity:.5}
-
-#send{
- width:100%;
- margin-top:10px;
- background:#075477;
-}
-
-.voice-status{
- color:#68b6d0;
- font-size:11px;
- text-align:center;
- letter-spacing:1px;
- margin:14px 0 2px;
-}
-
-footer{
- text-align:center;
- color:#397d98;
- font-size:10px;
- letter-spacing:3px;
- padding:24px 0;
-}
-
+#send,#start{width:100%;margin-top:10px;background:#075477}
+#start{background:#087b9d;font-size:15px}
+.voice-status{color:#68b6d0;font-size:11px;text-align:center;letter-spacing:1px;margin:14px 0 2px;line-height:1.6}
+footer{text-align:center;color:#397d98;font-size:10px;letter-spacing:3px;padding:24px 0}
 @media(max-width:500px){
  .reactor{width:225px;height:225px}
- .logo{font-size:19px}
- .heading{font-size:21px}
- .metrics{gap:5px}
- .metric{padding:12px 3px}
+ .logo{font-size:19px}.heading{font-size:21px}
+ .metrics{gap:5px}.metric{padding:12px 3px}
 }
 </style>
 </head>
 
 <body>
 <div class="app">
-
 <header>
  <div class="logo">STARK INDUSTRIES</div>
  <div class="online" id="status">● ONLINE</div>
 </header>
 
 <div class="main">
-
  <div class="reactor">
   <div class="ring one"></div>
   <div class="ring two"></div>
   <div class="ring three"></div>
   <div class="core"></div>
  </div>
-
  <div class="heading">J.A.R.V.I.S</div>
  <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
-
 </div>
 
 <div class="metrics">
- <div class="metric">
-  <small>SYSTEM</small>
-  <strong id="system">ACTIVE</strong>
- </div>
- <div class="metric">
-  <small>VOICE</small>
-  <strong id="voice">READY</strong>
- </div>
- <div class="metric">
-  <small>AI CORE</small>
-  <strong>GEMINI</strong>
- </div>
+ <div class="metric"><small>SYSTEM</small><strong id="system">ACTIVE</strong></div>
+ <div class="metric"><small>VOICE</small><strong id="voice">READY</strong></div>
+ <div class="metric"><small>AI CORE</small><strong>GEMINI</strong></div>
 </div>
 
 <div class="panel">
@@ -307,25 +86,32 @@ footer{
 </div>
 
 <div class="panel">
- <div class="panel-title">◈ COMMAND INPUT</div>
+ <div class="panel-title">◈ VOICE ASSISTANT</div>
 
- <input id="message" placeholder="Enter your command, sir..." autocomplete="off">
+ <select id="voiceChoice">
+  <option value="auto">Automatic British male voice (if available)</option>
+ </select>
 
- <button id="send">EXECUTE COMMAND</button>
+ <button id="start">START JARVIS — ACTIVATE VOICE</button>
 
  <div class="controls">
-  <button id="voiceToggle">VOICE: ON</button>
+  <button id="mic">🎙 SPEAK NOW</button>
   <button id="stopVoice">STOP SPEAKING</button>
-  <button id="mic">🎙 ACTIVATE MIC</button>
+  <button id="voiceToggle">VOICE: ON</button>
  </div>
 
  <div class="voice-status" id="voiceStatus">
-  JARVIS VOICE SYSTEM INITIALIZING...
+  Tap START JARVIS and allow microphone access.
  </div>
 </div>
 
-<footer>STARK TECHNOLOGIES • PERSONAL AI SYSTEM</footer>
+<div class="panel">
+ <div class="panel-title">◈ COMMAND INPUT</div>
+ <input id="message" placeholder="Enter your command, sir..." autocomplete="off">
+ <button id="send">EXECUTE COMMAND</button>
+</div>
 
+<footer>STARK TECHNOLOGIES • PERSONAL AI SYSTEM</footer>
 </div>
 
 <script>
@@ -333,71 +119,75 @@ const chat=document.getElementById("chat");
 const input=document.getElementById("message");
 const statusText=document.getElementById("status");
 const voiceStatus=document.getElementById("voiceStatus");
+const voiceDisplay=document.getElementById("voice");
+const systemDisplay=document.getElementById("system");
+
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 let voiceEnabled=true;
 let selectedVoice=null;
+let listening=false;
+let speaking=false;
+let processing=false;
+let recognition=null;
+let restartTimer=null;
 
-function selectMaleVoice(){
- if(!("speechSynthesis" in window)){
-  voiceStatus.textContent="Speech not supported.";
-  return;
- }
+function getVoices(){
+ if(!("speechSynthesis" in window))return [];
 
- const voices=window.speechSynthesis.getVoices();
-
- if(!voices.length){
-  voiceStatus.textContent="Loading voice system...";
-  return;
- }
-
- const english=voices.filter(v=>/^en[-_]/i.test(v.lang));
-
- const preferredNames=[
-  /daniel/i,/arthur/i,/oliver/i,/george/i,/rishi/i,
-  /google uk english male/i
- ];
-
- selectedVoice=null;
-
- for(const pattern of preferredNames){
-  selectedVoice=english.find(v=>pattern.test(v.name));
-  if(selectedVoice)break;
- }
-
- if(!selectedVoice){
-  selectedVoice=english.find(v=>
-   /^en[-_]gb/i.test(v.lang) &&
-   !/female|samantha|karen|moira|tessa|zira|aria|jenny/i.test(v.name)
-  );
- }
-
- selectedVoice=selectedVoice||english[0]||voices[0];
-
- voiceStatus.textContent="VOICE SYSTEM: "+selectedVoice.name;
+ return window.speechSynthesis.getVoices().filter(v=>
+  /^en[-_]/i.test(v.lang)
+ );
 }
 
-function speak(text){
- if(!voiceEnabled||!("speechSynthesis" in window))return;
+function chooseVoice(){
+ const voices=getVoices();
+ const choice=document.getElementById("voiceChoice");
+ const previous=choice.value;
 
- window.speechSynthesis.cancel();
- selectMaleVoice();
+ choice.innerHTML="";
+ const auto=document.createElement("option");
+ auto.value="auto";
+ auto.textContent="Automatic British male voice (if available)";
+ choice.appendChild(auto);
 
- const utterance=new SpeechSynthesisUtterance(text);
+ voices.forEach((v,i)=>{
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent=v.name+" ("+v.lang+")";
+  choice.appendChild(option);
+ });
 
- if(selectedVoice)utterance.voice=selectedVoice;
+ choice.value=previous;
 
- utterance.lang=selectedVoice?.lang||"en-GB";
- utterance.rate=0.88;
- utterance.pitch=0.78;
- utterance.volume=1;
+ if(previous!=="auto"&&voices[Number(previous)]){
+  selectedVoice=voices[Number(previous)];
+ }else{
+  selectedVoice=
+   voices.find(v=>/daniel|arthur|george|oliver|rishi/i.test(v.name))||
+   voices.find(v=>/^en[-_]gb/i.test(v.lang)&&
+    !/female|samantha|karen|moira|tessa|zira|aria|jenny/i.test(v.name))||
+   voices.find(v=>/^en/i.test(v.lang))||
+   voices[0]||null;
+ }
 
- window.speechSynthesis.speak(utterance);
+ voiceStatus.textContent=selectedVoice?
+  "VOICE READY: "+selectedVoice.name:
+  "No English device voice found yet.";
 }
 
 if("speechSynthesis" in window){
- selectMaleVoice();
- window.speechSynthesis.onvoiceschanged=selectMaleVoice;
+ chooseVoice();
+ window.speechSynthesis.onvoiceschanged=chooseVoice;
 }
+
+document.getElementById("voiceChoice").addEventListener("change",()=>{
+ const voices=getVoices();
+ const value=document.getElementById("voiceChoice").value;
+ selectedVoice=value==="auto"?null:voices[Number(value)];
+ if(value==="auto")chooseVoice();
+ else voiceStatus.textContent="VOICE SELECTED: "+selectedVoice.name;
+});
 
 function addMessage(text,type){
  const div=document.createElement("div");
@@ -407,21 +197,73 @@ function addMessage(text,type){
  chat.scrollTop=chat.scrollHeight;
 }
 
+function stopRecognition(){
+ if(recognition){
+  try{recognition.stop();}catch(e){}
+ }
+}
+
+function scheduleListening(){
+ clearTimeout(restartTimer);
+
+ if(!listening||!Recognition||processing||speaking)return;
+
+ restartTimer=setTimeout(()=>{
+  if(listening&&!processing&&!speaking)startRecognition();
+ },900);
+}
+
+function speak(text){
+ if(!voiceEnabled||!("speechSynthesis" in window)){
+  scheduleListening();
+  return;
+ }
+
+ speaking=true;
+ voiceDisplay.textContent="SPEAKING";
+ window.speechSynthesis.cancel();
+
+ chooseVoice();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ if(selectedVoice)utterance.voice=selectedVoice;
+
+ utterance.lang=selectedVoice?.lang||"en-GB";
+ utterance.rate=0.92;
+ utterance.pitch=0.85;
+ utterance.volume=1;
+
+ utterance.onend=()=>{
+  speaking=false;
+  voiceDisplay.textContent=listening?"LISTENING":"READY";
+  scheduleListening();
+ };
+
+ utterance.onerror=()=>{
+  speaking=false;
+  scheduleListening();
+ };
+
+ window.speechSynthesis.speak(utterance);
+}
+
 async function sendMessage(){
  const message=input.value.trim();
- if(!message)return;
+ if(!message||processing)return;
 
  input.value="";
+ processing=true;
+ stopRecognition();
+
  addMessage(message,"user");
  statusText.textContent="● PROCESSING";
- document.getElementById("system").textContent="PROCESSING";
- document.getElementById("send").disabled=true;
+ systemDisplay.textContent="PROCESSING";
 
  try{
   const response=await fetch("/api/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:message})
+   body:JSON.stringify({message})
   });
 
   const data=await response.json();
@@ -431,21 +273,107 @@ async function sendMessage(){
   }
 
   const answer=data.reply||data.response||"No response received.";
-
   addMessage(answer,"jarvis");
-  speak(answer);
 
   statusText.textContent="● ONLINE";
-  document.getElementById("system").textContent="ACTIVE";
+  systemDisplay.textContent="ACTIVE";
+
+  processing=false;
+  speak(answer);
 
  }catch(error){
   addMessage("Connection error: "+error.message,"jarvis");
   statusText.textContent="● CONNECTION ERROR";
-  document.getElementById("system").textContent="ERROR";
- }finally{
-  document.getElementById("send").disabled=false;
+  systemDisplay.textContent="ERROR";
+  processing=false;
+  scheduleListening();
  }
 }
+
+function startRecognition(){
+ if(!Recognition){
+  voiceStatus.textContent=
+   "Speech recognition is unavailable in this browser. Use the text box.";
+  voiceDisplay.textContent="UNAVAILABLE";
+  return;
+ }
+
+ if(!listening||processing||speaking)return;
+
+ try{
+  recognition=new Recognition();
+  recognition.lang="en-IN";
+  recognition.continuous=false;
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+
+  recognition.onstart=()=>{
+   voiceStatus.textContent="JARVIS IS LISTENING. SPEAK NOW.";
+   voiceDisplay.textContent="LISTENING";
+  };
+
+  recognition.onresult=event=>{
+   const transcript=event.results[0][0].transcript.trim();
+   if(!transcript)return;
+
+   voiceStatus.textContent="COMMAND RECEIVED: "+transcript;
+   input.value=transcript.replace(/^hey jarvis[, ]*/i,"");
+   if(input.value.trim())sendMessage();
+  };
+
+  recognition.onerror=event=>{
+   voiceStatus.textContent="MICROPHONE: "+event.error+
+    ". Check Safari microphone permission.";
+  };
+
+  recognition.onend=()=>{
+   recognition=null;
+   if(listening&&!processing&&!speaking)scheduleListening();
+  };
+
+  recognition.start();
+
+ }catch(error){
+  voiceStatus.textContent="Could not start microphone: "+error.message;
+ }
+}
+
+document.getElementById("start").addEventListener("click",()=>{
+ if(!("speechSynthesis" in window)){
+  voiceStatus.textContent="Speech output is unavailable.";
+  return;
+ }
+
+ if(!Recognition){
+  voiceStatus.textContent=
+   "This browser does not support speech recognition. Try the latest Safari.";
+  return;
+ }
+
+ listening=true;
+ voiceEnabled=true;
+
+ document.getElementById("voiceToggle").textContent="VOICE: ON";
+ voiceDisplay.textContent="STARTING";
+ statusText.textContent="● VOICE ACTIVE";
+
+ chooseVoice();
+
+ voiceStatus.textContent=
+  "JARVIS ACTIVATED. Allow microphone access and speak.";
+
+ startRecognition();
+});
+
+document.getElementById("mic").addEventListener("click",()=>{
+ if(!Recognition){
+  voiceStatus.textContent="Speech recognition is unavailable in this browser.";
+  return;
+ }
+
+ listening=true;
+ startRecognition();
+});
 
 document.getElementById("send").addEventListener("click",sendMessage);
 
@@ -459,48 +387,28 @@ document.getElementById("voiceToggle").addEventListener("click",()=>{
  document.getElementById("voiceToggle").textContent=
   voiceEnabled?"VOICE: ON":"VOICE: OFF";
 
- document.getElementById("voice").textContent=
-  voiceEnabled?"READY":"MUTED";
+ voiceDisplay.textContent=voiceEnabled?"READY":"MUTED";
 
- if(!voiceEnabled)window.speechSynthesis.cancel();
+ if(!voiceEnabled&&"speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+  speaking=false;
+  scheduleListening();
+ }
 });
 
 document.getElementById("stopVoice").addEventListener("click",()=>{
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ speaking=false;
+ voiceStatus.textContent="SPEECH STOPPED.";
+ scheduleListening();
 });
 
-const SpeechRecognition=
- window.SpeechRecognition||window.webkitSpeechRecognition;
-
-document.getElementById("mic").addEventListener("click",()=>{
- if(!SpeechRecognition){
-  voiceStatus.textContent="Microphone recognition not supported.";
-  return;
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  if(recognition)stopRecognition();
+ }else{
+  scheduleListening();
  }
-
- const recognition=new SpeechRecognition();
- recognition.lang="en-IN";
- recognition.interimResults=false;
-
- recognition.onstart=()=>{
-  voiceStatus.textContent="LISTENING FOR COMMAND...";
-  document.getElementById("voice").textContent="LISTENING";
- };
-
- recognition.onresult=event=>{
-  input.value=event.results[0][0].transcript;
-  sendMessage();
- };
-
- recognition.onerror=event=>{
-  voiceStatus.textContent="MICROPHONE ERROR: "+event.error;
- };
-
- recognition.onend=()=>{
-  document.getElementById("voice").textContent="READY";
- };
-
- recognition.start();
 });
 </script>
 </body>
