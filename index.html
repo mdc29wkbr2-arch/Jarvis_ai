@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06101e">
+<title>J.A.R.V.I.S. — Personal AI</title>
+<style>
+:root{--bg:#050b14;--panel:#0b1828;--line:#164a67;--cyan:#43d9ff;--blue:#168bc4;--muted:#8daabd;--white:#eaf8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#10324a 0,#071321 42%,#030811 100%);color:var(--white);font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:18px 20px;border-bottom:1px solid #17435b;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{letter-spacing:4px;color:var(--cyan);font-weight:800}.status{font-size:12px;color:#8ee9ff}
+main{max-width:980px;margin:auto;padding:20px;display:grid;gap:16px}
+.panel{background:linear-gradient(145deg,#0d2032dd,#07111ddd);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 0 28px #008ac51a}
+.hero{text-align:center;padding:24px 12px}
+.orb{width:160px;height:160px;margin:8px auto 18px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 18px #31cfff, inset 0 0 24px #168bc4;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#164968 0,#081827 65%)}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #35cfff88;border-radius:50%;inset:-12px;animation:spin 12s linear infinite}
+.orb:after{inset:-22px;border-style:dashed;animation-direction:reverse;animation-duration:22s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb span{font-size:34px;color:var(--cyan);text-shadow:0 0 15px var(--cyan)}
+h1{font-size:22px;letter-spacing:3px;margin:0 0 6px}p.sub{color:var(--muted);margin:0}
+button{background:#0d5274;border:1px solid #40cfff;color:white;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer}
+button.secondary{background:#102235;border-color:#28516b}button:disabled{opacity:.5}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+input,textarea{width:100%;background:#06111e;border:1px solid #23516c;border-radius:12px;padding:13px;color:white;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--cyan)}
+.chat{height:310px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:8px 2px}
+.msg{max-width:88%;padding:11px 13px;border-radius:13px;white-space:pre-wrap;line-height:1.45}
+.user{align-self:flex-end;background:#104766}.bot{align-self:flex-start;background:#102638;border:1px solid #1a4b65}
+.composer{display:flex;gap:8px;margin-top:12px}.composer input{min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.taskrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #18384c}
+.taskrow span{flex:1}.taskrow button{padding:6px 10px}
+.small{font-size:12px;color:var(--muted)}.error{color:#ffb3a9}
+@media(max-width:650px){main{padding:12px}.grid{grid-template-columns:1fr}.panel{padding:14px}.orb{width:135px;height:135px}}
+</style>
+</head>
+<body>
+<header><div class="brand">J.A.R.V.I.S.</div><div class="status" id="status">● SYSTEM READY</div></header>
+<main>
+<section class="panel hero">
+  <div class="orb"><span>J</span></div>
+  <h1>PERSONAL AI ASSISTANT</h1><p class="sub" id="voiceState">Ready when you are.</p>
+  <div class="controls">
+    <button id="listenBtn">🎙 TALK TO JARVIS</button>
+    <button class="secondary" id="speakBtn">🔊 TEST VOICE</button>
+    <button class="secondary" id="stopBtn">■ STOP</button>
+  </div>
+  <p class="small">Voice recognition requires browser support and microphone permission. Keep this page open; background wake-word listening is not guaranteed on iOS.</p>
+</section>
+<section class="panel">
+  <div class="chat" id="chat"><div class="msg bot">Good evening. JARVIS online. How may I assist you?</div></div>
+  <div class="composer"><input id="prompt" placeholder="Type a command or question…" autocomplete="off"><button id="sendBtn">SEND</button></div>
+</section>
+<div class="grid">
+<section class="panel">
+  <h3>MISSION TASKS</h3>
+  <div class="composer"><input id="taskInput" placeholder="Add a task…"><button id="addTask">ADD</button></div>
+  <div id="tasks"></div>
+</section>
+<section class="panel">
+  <h3>QUICK COMMANDS</h3>
+  <div class="controls" style="justify-content:flex-start">
+    <button class="secondary quick" data-q="Help me plan my day.">Plan my day</button>
+    <button class="secondary quick" data-q="Teach me a computer science topic simply.">Study mode</button>
+    <button class="secondary quick" data-q="Help me debug this code.">Coding mode</button>
+    <button class="secondary quick" data-q="Give me a checklist for my current priorities.">Checklist</button>
+  </div>
+  <p class="small">JARVIS can advise and draft. It will not send messages, spend money, or control other apps without a separately configured and approved integration.</p>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const chat=$('chat');
+function addMessage(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function setStatus(s){$('status').textContent='● '+s}
+function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';const voices=window.speechSynthesis.getVoices();const female=voices.find(v=>/female|zira|samantha|karen|moira|veena|heera/i.test(v.name));if(female)u.voice=female;u.rate=1;window.speechSynthesis.speak(u)}
+async function send(text){text=(text||'').trim();if(!text)return;addMessage(text,'user');$('prompt').value='';setStatus('THINKING…');$('voiceState').textContent='Processing your request…';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const data=await r.json();if(!r.ok)throw new Error(data.detail||'Server error');addMessage(data.reply);speak(data.reply);setStatus('SYSTEM READY');$('voiceState').textContent='Response received.'}
+catch(e){addMessage('I could not reach the AI server. Check that the backend is deployed and OPENAI_API_KEY is configured. Details: '+e.message);setStatus('CONNECTION ERROR');$('voiceState').textContent='Check server connection.'}}
+$('sendBtn').onclick=()=>send($('prompt').value);
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send($('prompt').value)});
+document.querySelectorAll('.quick').forEach(b=>b.onclick=()=>send(b.dataset.q));
+$('speakBtn').onclick=()=>speak('Hello. I am JARVIS, your personal assistant. Systems are ready.');
+$('stopBtn').onclick=()=>{window.speechSynthesis?.cancel();setStatus('READY')};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('listenBtn').onclick=()=>{
+ if(!SR){addMessage('Speech recognition is not available in this browser. Please type your command, or try a supported browser.');return}
+ const rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=1;
+ rec.onstart=()=>{$('voiceState').textContent='Listening…';setStatus('LISTENING')};
+ rec.onresult=e=>{const heard=e.results[0][0].transcript;$('voiceState').textContent='Heard: '+heard;send(heard)};
+ rec.onerror=e=>{addMessage('Microphone/recognition issue: '+e.error+'. Check browser microphone permission.');setStatus('VOICE UNAVAILABLE')};
+ rec.onend=()=>{if($('status').textContent.includes('LISTENING'))setStatus('READY')};
+ rec.start();
+};
+let tasks=JSON.parse(localStorage.getItem('jarvisTasks')||'[]');
+function renderTasks(){const host=$('tasks');host.replaceChildren();tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='taskrow';const label=document.createElement('span');label.textContent=t;const done=document.createElement('button');done.className='secondary';done.textContent='✓';done.onclick=()=>{tasks.splice(i,1);saveTasks()};row.append(label,done);host.append(row)});if(!tasks.length)host.textContent='No active tasks.'}
+function saveTasks(){localStorage.setItem('jarvisTasks',JSON.stringify(tasks));renderTasks()}
+function addTask(){const t=$('taskInput').value.trim();if(t){tasks.push(t);$('taskInput').value='';saveTasks()}}
+$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});renderTasks();
+</script>
+</body></html>
