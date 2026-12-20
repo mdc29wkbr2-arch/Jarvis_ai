@@ -22,73 +22,119 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=8000)
 
 
+def get_client():
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise HTTPException(
+            status_code=503,
+            detail="GEMINI_API_KEY is missing in Render."
+        )
+    return genai.Client(api_key=key)
+
+
+def get_available_models(client):
+    models = list(client.models.list())
+
+    available = []
+
+    for model in models:
+        name = getattr(model, "name", None)
+        actions = getattr(model, "supported_actions", None) or []
+
+        if not name:
+            continue
+
+        if actions and not any(
+            "generateContent" in action for action in actions
+        ):
+            continue
+
+        clean_name = name.replace("models/", "", 1)
+
+        if "flash" in clean_name.lower():
+            available.append(clean_name)
+
+    return available
+
+
 @app.get("/")
 def home():
     if not os.path.exists("index.html"):
         raise HTTPException(
             status_code=404,
-            detail="index.html is missing from the project."
+            detail="index.html is missing."
         )
     return FileResponse("index.html")
 
 
 @app.get("/health")
 def health():
-    return {
-        "status": "ok",
-        "service": "JARVIS",
-        "ai": "Gemini"
-    }
+    return {"status": "ok", "service": "JARVIS"}
 
 
-def ask_gemini(message: str):
-    api_key = os.getenv("GEMINI_API_KEY")
-
-    if not api_key:
-        raise HTTPException(
-            status_code=503,
-            detail="GEMINI_API_KEY is missing in Render."
-        )
-
+@app.get("/api/models")
+def models():
     try:
-        client = genai.Client(api_key=api_key)
+        client = get_client()
+        available = get_available_models(client)
 
-        result = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=(
-                "You are JARVIS, a capable, intelligent, friendly "
-                "personal AI assistant. Help with studying, coding, "
-                "planning, research and everyday tasks. "
-                "Use clear and practical language. "
-                "Be honest about your limitations.\n\n"
-                + message
-            )
-        )
-
-        answer = result.text
-
-        if not answer:
-            return "Sorry, I couldn't generate a response."
-
-        return answer
+        return {
+            "status": "ok",
+            "available_models": available,
+            "count": len(available)
+        }
 
     except Exception as error:
-        print("Gemini error:", type(error).__name__, str(error))
-
+        print("Model listing error:", repr(error))
         raise HTTPException(
             status_code=502,
-            detail=f"Gemini request failed: {type(error).__name__}"
+            detail=f"Could not list Gemini models: {str(error)}"
         )
 
 
 @app.post("/api/chat")
 @app.post("/chat")
 def chat(req: ChatRequest):
-    answer = ask_gemini(req.message)
+    try:
+        client = get_client()
+        available = get_available_models(client)
 
-    return {
-        "reply": answer,
-        "response": answer,
-        "status": "success"
-    }
+        if not available:
+            raise HTTPException(
+                status_code=503,
+                detail="No Flash models supporting text generation were found."
+            )
 
+        model = available[0]
+
+        result = client.models.generate_content(
+            model=model,
+            contents=(
+                "You are JARVIS, a helpful personal AI assistant. "
+                "Help with studying, coding, planning and everyday tasks. "
+                "Give clear, practical answers.\n\n"
+                + req.message
+            )
+        )
+
+        answer = result.text
+
+        if not answer:
+            answer = "Sorry, I couldn't generate a response."
+
+        return {
+            "reply": answer,
+            "response": answer,
+            "model": model,
+            "status": "success"
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as error:
+        print("Gemini request error:", repr(error))
+        raise HTTPException(
+            status_code=502,
+            detail=f"Gemini request failed: {str(error)}"
+        )
