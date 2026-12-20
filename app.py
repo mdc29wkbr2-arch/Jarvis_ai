@@ -1,8 +1,10 @@
 
 import os
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 from google import genai
 
 app = FastAPI(title="JARVIS AI")
@@ -10,25 +12,34 @@ app = FastAPI(title="JARVIS AI")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
-class ChatRequest(BaseModel):
-    message: str
 
-class ChatResponse(BaseModel):
-    reply: str
-    response: str
-    status: str
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=8000)
+
 
 @app.get("/")
 def home():
-    return {"status": "JARVIS is running"}
+    if not os.path.exists("index.html"):
+        raise HTTPException(
+            status_code=404,
+            detail="index.html is missing from the project."
+        )
+    return FileResponse("index.html")
+
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    return {
+        "status": "ok",
+        "service": "JARVIS",
+        "ai": "Gemini"
+    }
+
 
 def ask_gemini(message: str):
     api_key = os.getenv("GEMINI_API_KEY")
@@ -45,31 +56,39 @@ def ask_gemini(message: str):
         result = client.models.generate_content(
             model="gemini-2.5-flash",
             contents=(
-                "You are JARVIS, a helpful personal AI assistant. "
-                "Be intelligent, calm, friendly and practical. "
-                "Help with study, coding, planning and everyday tasks. "
+                "You are JARVIS, a capable, intelligent, friendly "
+                "personal AI assistant. Help with studying, coding, "
+                "planning, research and everyday tasks. "
+                "Use clear and practical language. "
                 "Be honest about your limitations.\n\n"
                 + message
             )
         )
 
-        return result.text or "I could not generate a response."
+        answer = result.text
 
-    except HTTPException:
-        raise
+        if not answer:
+            return "Sorry, I couldn't generate a response."
+
+        return answer
+
     except Exception as error:
-        print("Gemini error:", str(error))
+        print("Gemini error:", type(error).__name__, str(error))
+
         raise HTTPException(
             status_code=502,
-            detail="Gemini request failed. Check API key, model and quota."
+            detail=f"Gemini request failed: {type(error).__name__}"
         )
 
-@app.post("/chat")
+
 @app.post("/api/chat")
+@app.post("/chat")
 def chat(req: ChatRequest):
     answer = ask_gemini(req.message)
+
     return {
         "reply": answer,
         "response": answer,
         "status": "success"
     }
+
