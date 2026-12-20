@@ -1,49 +1,75 @@
+
 import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
-from openai import OpenAI
+from pydantic import BaseModel
+from google import genai
 
 app = FastAPI(title="JARVIS AI")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For production, restrict this to your deployed site URL.
-    allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=8000)
+    message: str
+
+class ChatResponse(BaseModel):
+    reply: str
+    response: str
+    status: str
 
 @app.get("/")
 def home():
-    return FileResponse("index.html")
+    return {"status": "JARVIS is running"}
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "JARVIS"}
+    return {"status": "healthy"}
 
+def ask_gemini(message: str):
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="GEMINI_API_KEY is missing in Render."
+        )
+
+    try:
+        client = genai.Client(api_key=api_key)
+
+        result = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=(
+                "You are JARVIS, a helpful personal AI assistant. "
+                "Be intelligent, calm, friendly and practical. "
+                "Help with study, coding, planning and everyday tasks. "
+                "Be honest about your limitations.\n\n"
+                + message
+            )
+        )
+
+        return result.text or "I could not generate a response."
+
+    except HTTPException:
+        raise
+    except Exception as error:
+        print("Gemini error:", str(error))
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini request failed. Check API key, model and quota."
+        )
+
+@app.post("/chat")
 @app.post("/api/chat")
 def chat(req: ChatRequest):
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise HTTPException(status_code=503, detail="Server owner has not configured OPENAI_API_KEY.")
-    try:
-        client = OpenAI(api_key=api_key)
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-6.3-astra"),
-            instructions=(
-                "You are JARVIS, a capable, calm, respectful personal AI assistant. "
-                "Use clear, practical language. Help with study, programming, planning, "
-                "research, writing and problem solving. Be honest about limitations. "
-                "Never claim to have performed an external action unless a connected tool "
-                "actually completed it. Ask before consequential actions."
-            ),
-            input=req.message,
-        )
-        return {"reply": response.output_text}
-    except Exception as exc:
-        # Avoid returning secrets or internal stack traces to the browser.
-        raise HTTPException(status_code=502, detail=f"AI request failed: {type(exc).__name__}") from exc
+    answer = ask_gemini(req.message)
+    return {
+        "reply": answer,
+        "response": answer,
+        "status": "success"
+    }
